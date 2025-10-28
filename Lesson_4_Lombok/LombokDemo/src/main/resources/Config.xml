@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="student" class="org.example.Beans.Student">
+        <constructor-arg index="0" value="1"/>
+        <constructor-arg index="1" value="Tamil"/>
+        <constructor-arg index="2" ref="Pencil"/>
+    </bean>
+
+    <bean id="student2" class="org.example.Beans.Student" autowire="constructor">
+        <constructor-arg index="0" value="1"/>
+        <constructor-arg index="1" value="Tamil"/>
+    </bean>
+
+    <bean id="write" class="org.example.Beans.WriterContainer.Pen" primary="true"></bean>
+    <bean id="Pencil" class="org.example.Beans.WriterContainer.Pencil"></bean>
+
+</beans>
